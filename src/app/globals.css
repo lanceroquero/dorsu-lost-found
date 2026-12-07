@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* Slightly darker blue theme with cool neutral surfaces. */
+@theme {
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-400: #60a5fa;
+  --color-blue-600: #1d4ed8;
+  --color-blue-700: #1e40af;
+
+  --color-gray-50: #f8fafc;
+  --color-gray-100: #f1f5f9;
+  --color-gray-200: #e2e8f0;
+  --color-gray-300: #cbd5e1;
+  --color-gray-500: #64748b;
+  --color-gray-600: #475569;
+  --color-gray-700: #334155;
+  --color-gray-800: #1e293b;
+  --color-gray-900: #0f172a;
+
+  --color-accent: #93c5fd;
+  --color-ink: #0f172a;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --line: #e2e8f0;
+}
+
+body {
+  background: var(--color-gray-50);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2 { letter-spacing: -0.015em; }
+h1 { font-weight: 700; }
+
+/* ---- Unlayered overrides (these beat Tailwind utilities on purpose) ---- */
+.rounded { border-radius: 0.5rem; }
+.rounded-lg { border-radius: 0.75rem; }
+
+/* cards: hairline border + very soft shadow instead of a grey drop shadow */
+.shadow { box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(15 23 42 / 0.05); }
+
+input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+select,
+textarea {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+}
+input::placeholder, textarea::placeholder { color: #94a3b8; }
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+button { transition: background-color 0.12s, border-color 0.12s; }
+button:disabled { cursor: not-allowed; }
+button:not(:disabled), a { cursor: pointer; }
+
+/* tables */
+table { border-collapse: collapse; }
+thead tr { background: #eff6ff; }
+thead th { font-weight: 600; color: #475569; font-size: 0.8rem; }
+tbody tr { border-color: var(--line); }
+
+/* the "tag" motif: a notched corner and punched hole used on item cards */
+.tag-hole::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: var(--color-gray-50);
+  box-shadow: inset 0 0 0 1px #cbd5e1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* ---------- Auth pages: motion + tag card ---------- */
+input:not([type="radio"]):not([type="checkbox"]):not([type="file"]):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-blue-600);
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid rgb(29 78 216 / 0.3);
+  outline-offset: 0;
+}
+
+.tag-card { position: relative; }
+.tag-card::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: #1e3a8a;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+}
+
+@keyframes from-left { from { opacity: 0; transform: translateX(-36px) rotate(-5deg); } to { opacity: 1; transform: none; } }
+@keyframes from-right { from { opacity: 0; transform: translateX(36px) rotate(5deg); } to { opacity: 1; transform: none; } }
+@keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(0.5); } 70% { opacity: 1; transform: scale(1.1); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes shake { 10%, 90% { transform: translateX(-1px); } 20%, 80% { transform: translateX(2px); } 30%, 50%, 70% { transform: translateX(-5px); } 40%, 60% { transform: translateX(5px); } }
+@keyframes step-in { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.anim-from-left { animation: from-left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.anim-from-right { animation: from-right 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.anim-draw { stroke-dasharray: 100; animation: draw 0.5s ease-out both; }
+.anim-pop { animation: pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.anim-shake { animation: shake 0.45s both; }
+.anim-step { animation: step-in 0.3s ease-out both; }
+.anim-rise { animation: rise 0.2s ease-out both; }
+
+.tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.15s ease-out; }
+.parallax { transform: translate(var(--px, 0), var(--py, 0)) rotate(12deg); transition: transform 0.25s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; }
+  .tilt, .parallax { transform: none; }
+}

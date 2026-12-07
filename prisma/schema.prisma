@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  user_id        Int      @id @default(autoincrement())
+  full_name      String
+  email          String   @unique
+  password_hash  String
+  role           String
+  account_status String   @default("active")
+  reports        ItemReport[]
+  claims         Claim[]
+  logs           ActivityLog[]
+}
+
+model ItemReport {
+  report_id       Int      @id @default(autoincrement())
+  user_id         Int
+  item_type       String
+  item_name       String
+  description     String
+  category        String
+  color           String?
+  brand           String?
+  location        String
+  report_date     DateTime @default(now())
+  date_lost_found DateTime
+  photo_reference String?
+  status          String   @default("Reported")
+  user            User     @relation(fields: [user_id], references: [user_id])
+  claims          Claim[]
+  logs            ActivityLog[]
+  lostMatches     Match[]  @relation("LostReport")
+  foundMatches    Match[]  @relation("FoundReport")
+}
+
+model Match {
+  match_id            Int    @id @default(autoincrement())
+  lost_report_id      Int
+  found_report_id     Int
+  match_score         Float
+  match_status        String @default("Potential")
+  notification_status String @default("Pending")
+  lost  ItemReport @relation("LostReport",  fields: [lost_report_id],  references: [report_id])
+  found ItemReport @relation("FoundReport", fields: [found_report_id], references: [report_id])
+}
+
+model Claim {
+  claim_id          Int    @id @default(autoincrement())
+  report_id         Int
+  claimant_user_id  Int
+  proof_description String
+  proof_attachment  String?
+  claim_status      String @default("Pending")
+  decision_date     DateTime?
+  report   ItemReport @relation(fields: [report_id], references: [report_id])
+  claimant User       @relation(fields: [claimant_user_id], references: [user_id])
+}
+
+model ActivityLog {
+  log_id      Int      @id @default(autoincrement())
+  user_id     Int
+  report_id   Int?
+  action      String
+  action_date DateTime @default(now())
+  user   User        @relation(fields: [user_id], references: [user_id])
+  report ItemReport? @relation(fields: [report_id], references: [report_id])
+}
