@@ -13,7 +13,7 @@ export default function LogoutButton() {
   return (
     <button
       onClick={logout}
-      className="whitespace-nowrap rounded-lg border border-white/30 px-3 py-1.5 text-sm text-white hover:bg-white/10"
+      className="whitespace-nowrap rounded-full border border-white/40 px-4 py-1.5 text-sm text-white transition-all duration-200 hover:-translate-y-px hover:bg-white hover:text-[#0A1F44]"
     >
       Log out
     </button>

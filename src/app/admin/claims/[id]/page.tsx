@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import StatusBadge from "@/components/StatusBadge";
 import { ClaimDecision } from "@/components/AdminControls";
 import { fmtDate } from "@/lib/format";
+import PhotoZoom from "@/components/PhotoZoom";
 
 export default async function AdminClaimReview({ params }: { params: Promise<{ id: string }> }) {
   const id = Number((await params).id);
@@ -35,8 +36,7 @@ export default async function AdminClaimReview({ params }: { params: Promise<{ i
         <section className="space-y-2 rounded-lg bg-white p-4 shadow">
           <h2 className="font-semibold">Found item on record</h2>
           {c.report.photo_reference && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={`/api/reports/${c.report.report_id}/photo`} alt={c.report.item_name} className="max-h-56 rounded border" />
+            <PhotoZoom src={`/api/reports/${c.report.report_id}/photo`} alt={c.report.item_name} className="max-h-56" />
           )}
           <p className="font-medium">{c.report.item_name} <StatusBadge status={c.report.status} /></p>
           <p className="whitespace-pre-wrap text-sm">{c.report.description}</p>
@@ -50,8 +50,7 @@ export default async function AdminClaimReview({ params }: { params: Promise<{ i
           <p className="text-sm">{c.claimant.full_name} ({c.claimant.email}, {c.claimant.role})</p>
           <p className="whitespace-pre-wrap">{c.proof_description}</p>
           {c.proof_attachment && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={`/api/claims/${id}/photo`} alt="Proof attachment" className="max-h-56 rounded border" />
+            <PhotoZoom src={`/api/claims/${id}/photo`} alt="Proof attachment" className="max-h-56" />
           )}
           {c.decision_date && <p className="text-sm text-gray-500">Last decision: {fmtDate(c.decision_date)}</p>}
         </section>

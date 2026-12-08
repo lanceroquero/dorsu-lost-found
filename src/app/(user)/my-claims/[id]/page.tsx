@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db";
 import StatusBadge from "@/components/StatusBadge";
 import ClaimForm from "@/components/ClaimForm";
 import { fmtDate } from "@/lib/format";
+import PhotoZoom from "@/components/PhotoZoom";
 
 const messages: Record<string, string> = {
   Pending: "Your claim is waiting for administrator review.",
@@ -39,8 +40,7 @@ export default async function ClaimDetail({ params }: { params: Promise<{ id: st
           <p className="whitespace-pre-wrap">{c.proof_description}</p>
         </div>
         {c.proof_attachment && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={`/api/claims/${id}/photo`} alt="Proof" className="max-h-60 rounded border" />
+          <PhotoZoom src={`/api/claims/${id}/photo`} alt="Proof" className="max-h-60" />
         )}
         {c.decision_date && <p className="text-sm text-gray-500">Decision date: {fmtDate(c.decision_date)}</p>}
       </div>

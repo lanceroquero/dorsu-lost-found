@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 const LIMIT = 15 * 60 * 1000; // NFR-07: 15 minutes of inactivity
 const WARN = 60 * 1000; // warn one minute before
@@ -7,6 +8,7 @@ const REFRESH_EVERY = 60 * 1000;
 
 export default function IdleTimer() {
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
+  const router = useRouter();
 
   useEffect(() => {
     let warnTimer: ReturnType<typeof setTimeout>;
@@ -16,7 +18,8 @@ export default function IdleTimer() {
 
     async function expire() {
       await fetch("/api/auth/logout", { method: "POST" });
-      window.location.href = "/login?expired=1";
+      router.push("/login?expired=1");
+      router.refresh();
     }
 
     function startWarning() {
@@ -41,7 +44,10 @@ export default function IdleTimer() {
       if (Date.now() - lastRefresh > REFRESH_EVERY) {
         lastRefresh = Date.now();
         fetch("/api/auth/refresh", { method: "POST" }).then((r) => {
-          if (r.status === 401) window.location.href = "/login?expired=1";
+          if (r.status === 401) {
+            router.push("/login?expired=1");
+            router.refresh();
+          }
         });
       }
     }
@@ -55,7 +61,7 @@ export default function IdleTimer() {
       clearInterval(tick);
       events.forEach((e) => window.removeEventListener(e, activity));
     };
-  }, []);
+  }, [router]);
 
   if (secondsLeft === null) return null;
 

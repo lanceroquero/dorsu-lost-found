@@ -8,7 +8,7 @@ const Ctx = createContext<(text: string, kind?: Kind) => void>(() => {});
 export const useToast = () => useContext(Ctx);
 
 const colors: Record<Kind, string> = {
-  success: "bg-[#1e3a8a] text-white",
+  success: "bg-[#0A1F44] text-white",
   error: "bg-red-700 text-white",
   info: "bg-gray-800 text-white",
 };
@@ -31,7 +31,7 @@ export default function ToastProvider({ children }: { children: React.ReactNode 
           <button
             key={t.id}
             onClick={() => setItems((l) => l.filter((x) => x.id !== t.id))}
-            className={`pointer-events-auto max-w-md rounded-lg px-4 py-2.5 text-left text-sm shadow-lg ${colors[t.kind]}`}
+            className={`anim-rise pointer-events-auto max-w-md rounded-lg px-4 py-2.5 text-left text-sm shadow-lg ${colors[t.kind]}`}
           >
             {t.text}
           </button>

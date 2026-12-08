@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { ConfirmButton } from "@/components/ConfirmDialog";
 import { useToast } from "@/components/Toast";
 import { send } from "@/lib/client";
-import { ITEM_STATUSES } from "@/lib/constants";
+import { ITEM_STATUSES, statusLabel } from "@/lib/constants";
 
 export function StatusSelect({ reportId, current }: { reportId: number; current: string }) {
   const router = useRouter();
@@ -14,7 +14,7 @@ export function StatusSelect({ reportId, current }: { reportId: number; current:
   async function save() {
     const { ok, data } = await send(`/api/admin/reports/${reportId}`, "PATCH", { status: value });
     if (!ok) return toast((data.error as string) || "Failed.", "error");
-    toast(`Status changed to ${value}.`);
+    toast(`Status changed to ${statusLabel(value)}.`);
     router.refresh();
   }
 
@@ -24,15 +24,15 @@ export function StatusSelect({ reportId, current }: { reportId: number; current:
   return (
     <div className="flex flex-wrap items-center gap-2">
       <select value={value} onChange={(e) => setValue(e.target.value)} className="p-2.5" aria-label="Item status">
-        {ITEM_STATUSES.map((s) => <option key={s}>{s}</option>)}
+        {ITEM_STATUSES.map((s) => <option key={s} value={s}>{statusLabel(s)}</option>)}
       </select>
       {risky ? (
         <ConfirmButton
           className={btn}
           disabled={value === current}
-          title={`Mark this item as ${value}?`}
+          title={`Mark this item as ${statusLabel(value).toLowerCase()}?`}
           message={value === "Claimed" ? "Use this only when the item was handed to its owner." : "Archived items disappear from search for users."}
-          confirmLabel={`Mark ${value}`}
+          confirmLabel={`Mark ${statusLabel(value).toLowerCase()}`}
           onConfirm={save}
         >
           Update status
@@ -88,7 +88,7 @@ export function ClaimDecision({ claimId, current }: { claimId: number; current: 
         onConfirm={() => decide("Pending Info")}
         disabled={current === "Pending Info"}
       >
-        Pending Info
+        Ask for more info
       </ConfirmButton>
     </div>
   );

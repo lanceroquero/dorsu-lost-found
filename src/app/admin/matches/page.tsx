@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { MATCH_THRESHOLD } from "@/lib/matching";
-import StatusBadge from "@/components/StatusBadge";
 
 export default async function AdminMatches() {
   const matches = await prisma.match.findMany({
@@ -25,7 +24,7 @@ export default async function AdminMatches() {
             <th className="p-3">#</th><th className="p-3">Lost item</th><th className="p-3">Owner notified</th><th className="p-3">Found item</th><th className="p-3">Score</th><th className="p-3">Match</th><th className="p-3">Notification</th>
           </tr></thead>
           <tbody>
-            {matches.map((m: any) => (
+            {matches.map((m) => (
               <tr key={m.match_id} className="border-b last:border-0">
                 <td className="p-3">{m.match_id}</td>
                 <td className="p-3"><Link href={`/admin/reports/${m.lost.report_id}`} className="text-blue-600 underline">{m.lost.item_name}</Link></td>

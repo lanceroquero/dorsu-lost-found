@@ -1,32 +1,39 @@
 @import "tailwindcss";
 
-/* Slightly darker blue theme with cool neutral surfaces. */
+/* Palette: Glacier Blue (navy, blues, ice).
+   The default Tailwind blue/gray scales are re-pointed so every existing
+   bg-blue-600 / text-blue-600 / bg-gray-50 in the app picks these up. */
 @theme {
-  --color-blue-50: #eff6ff;
-  --color-blue-100: #dbeafe;
-  --color-blue-400: #60a5fa;
-  --color-blue-600: #1d4ed8;
-  --color-blue-700: #1e40af;
+  /* Glacier Blue: #0A1F44 #0D3E7C #1579E6 #5BAFF9 #B9DEFF #EAF6FF */
+  --color-blue-50: #EAF6FF;
+  --color-blue-100: #B9DEFF;
+  --color-blue-200: #9ACBFB;
+  --color-blue-300: #7DBDFA;
+  --color-blue-400: #5BAFF9;
+  --color-blue-500: #3A93EE;
+  --color-blue-600: #1579E6;
+  --color-blue-700: #0F5FBF;
+  --color-blue-800: #0D3E7C;
+  --color-blue-900: #0A1F44;
 
-  --color-gray-50: #f8fafc;
-  --color-gray-100: #f1f5f9;
-  --color-gray-200: #e2e8f0;
-  --color-gray-300: #cbd5e1;
-  --color-gray-500: #64748b;
-  --color-gray-600: #475569;
-  --color-gray-700: #334155;
-  --color-gray-800: #1e293b;
-  --color-gray-900: #0f172a;
+  /* blue-tinted neutrals */
+  --color-gray-50: #F3F8FD;
+  --color-gray-100: #E6EFF8;
+  --color-gray-200: #D3E1EF;
+  --color-gray-300: #B7C9DC;
+  --color-gray-500: #5F7390;
+  --color-gray-600: #475B78;
+  --color-gray-700: #33465F;
+  --color-gray-800: #1E2F48;
+  --color-gray-900: #0A1F44;
 
-  --color-accent: #93c5fd;
-  --color-ink: #0f172a;
-
+  --color-ink: #0A1F44;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
   color-scheme: light;
-  --line: #e2e8f0;
+  --line: #D3E1EF;
 }
 
 body {
@@ -44,21 +51,22 @@ h1 { font-weight: 700; }
 .rounded-lg { border-radius: 0.75rem; }
 
 /* cards: hairline border + very soft shadow instead of a grey drop shadow */
-.shadow { box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(15 23 42 / 0.05); }
+.shadow { box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(10 31 68 / 0.06); }
 
 input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
 select,
 textarea {
   background: #fff;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #B7C9DC;
   border-radius: 0.5rem;
 }
-input::placeholder, textarea::placeholder { color: #94a3b8; }
+input::placeholder, textarea::placeholder { color: #7A8CA6; }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid #1579E6;
   outline-offset: 2px;
 }
+header :focus-visible, .glow :focus-visible { outline-color: #B9DEFF; }
 
 button { transition: background-color 0.12s, border-color 0.12s; }
 button:disabled { cursor: not-allowed; }
@@ -66,8 +74,8 @@ button:not(:disabled), a { cursor: pointer; }
 
 /* tables */
 table { border-collapse: collapse; }
-thead tr { background: #eff6ff; }
-thead th { font-weight: 600; color: #475569; font-size: 0.8rem; }
+thead tr { background: #E6EFF8; }
+thead th { font-weight: 600; color: #475B78; font-size: 0.8rem; }
 tbody tr { border-color: var(--line); }
 
 /* the "tag" motif: a notched corner and punched hole used on item cards */
@@ -80,7 +88,7 @@ tbody tr { border-color: var(--line); }
   height: 9px;
   border-radius: 9999px;
   background: var(--color-gray-50);
-  box-shadow: inset 0 0 0 1px #cbd5e1;
+  box-shadow: inset 0 0 0 1px #B7C9DC;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -94,7 +102,7 @@ textarea:focus {
   border-color: var(--color-blue-600);
 }
 input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 2px solid rgb(29 78 216 / 0.3);
+  outline: 2px solid rgb(21 121 230 / 0.3);
   outline-offset: 0;
 }
 
@@ -107,7 +115,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   width: 9px;
   height: 9px;
   border-radius: 9999px;
-  background: #1e3a8a;
+  background: #0A1F44;
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
 }
 
@@ -134,3 +142,135 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; }
   .tilt, .parallax { transform: none; }
 }
+
+/* ---------- Smoother motion ---------- */
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+.anim-page { animation: page-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* children of a .stagger list fade up one after another */
+.stagger > * { animation: rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.stagger > *:nth-child(1) { animation-delay: 0.03s; }
+.stagger > *:nth-child(2) { animation-delay: 0.07s; }
+.stagger > *:nth-child(3) { animation-delay: 0.11s; }
+.stagger > *:nth-child(4) { animation-delay: 0.15s; }
+.stagger > *:nth-child(5) { animation-delay: 0.19s; }
+.stagger > *:nth-child(6) { animation-delay: 0.23s; }
+.stagger > *:nth-child(n + 7) { animation-delay: 0.27s; }
+
+dialog[open] { animation: dialog-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+dialog[open]::backdrop { animation: fade-in 0.2s ease-out; }
+
+/* buttons give a little press feedback */
+button:not(:disabled):active { transform: scale(0.98); }
+
+input, select, textarea { transition: border-color 0.15s, box-shadow 0.15s; }
+a { transition: color 0.15s, background-color 0.15s, border-color 0.15s; }
+tbody tr { transition: background-color 0.15s; }
+
+/* =====================================================================
+   Clickable affordance: anything you can click looks and feels clickable
+   ===================================================================== */
+
+/* Tailwind v4 resets buttons to the arrow cursor; restore the pointer */
+button, [role="button"], a[href], summary, select,
+label:has(> input[type="radio"]), label:has(> input[type="checkbox"]),
+input[type="checkbox"], input[type="radio"], input[type="file"] { cursor: pointer; }
+button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
+
+/* ---- primary / solid buttons: pill, gradient, glow, lift, press ---- */
+:is(button, a).bg-blue-600:not([class*="p-6"]),
+:is(button, a)[class*="bg-red-600"],
+:is(button, a)[class*="bg-green-700"],
+:is(button, a)[class*="hover:bg-gray-50"][class*="px-"],
+:is(button, a)[class*="hover:bg-red-50"],
+:is(button, a)[class*="hover:bg-orange-50"] {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+:is(button, a).bg-blue-600:not([class*="p-6"]) {
+  background: linear-gradient(180deg, #1579E6, #0F5FBF);
+  box-shadow: 0 6px 16px -6px rgb(21 121 230 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+:is(button, a).bg-blue-600:not([class*="p-6"]):hover:not(:disabled) {
+  background: linear-gradient(180deg, #0F5FBF, #0D3E7C);
+  box-shadow: 0 10px 22px -8px rgb(21 121 230 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+
+:is(button, a)[class*="bg-red-600"] { box-shadow: 0 6px 16px -8px rgb(185 28 28 / 0.7); }
+:is(button, a)[class*="bg-green-700"] { box-shadow: 0 6px 16px -8px rgb(21 128 61 / 0.7); }
+
+/* ---- outline (secondary) buttons ---- */
+:is(button, a)[class*="hover:bg-gray-50"][class*="px-"] {
+  background: #fff;
+  border: 1.5px solid #1579E6;
+  color: #0D3E7C;
+  font-weight: 500;
+}
+:is(button, a)[class*="hover:bg-gray-50"][class*="px-"]:hover:not(:disabled) {
+  background: #EAF6FF;
+  box-shadow: 0 6px 14px -8px rgb(21 121 230 / 0.7);
+}
+:is(button, a)[class*="hover:bg-red-50"],
+:is(button, a)[class*="hover:bg-orange-50"] { font-weight: 500; }
+
+/* shared hover lift and press */
+:is(button, a).bg-blue-600:not([class*="p-6"]):hover:not(:disabled),
+:is(button, a)[class*="bg-red-600"]:hover:not(:disabled),
+:is(button, a)[class*="bg-green-700"]:hover:not(:disabled),
+:is(button, a)[class*="hover:bg-gray-50"][class*="px-"]:hover:not(:disabled),
+:is(button, a)[class*="hover:bg-red-50"]:hover:not(:disabled),
+:is(button, a)[class*="hover:bg-orange-50"]:hover:not(:disabled) { transform: translateY(-1px); }
+
+:is(button, a).bg-blue-600:not([class*="p-6"]):active:not(:disabled),
+:is(button, a)[class*="bg-red-600"]:active:not(:disabled),
+:is(button, a)[class*="bg-green-700"]:active:not(:disabled),
+:is(button, a)[class*="hover:bg-gray-50"][class*="px-"]:active:not(:disabled),
+:is(button, a)[class*="hover:bg-red-50"]:active:not(:disabled),
+:is(button, a)[class*="hover:bg-orange-50"]:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+
+/* ripple (added by <Ripple /> on pointer down) */
+.ripple {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.45);
+  transform: scale(0);
+  animation: ripple 0.55s ease-out forwards;
+  pointer-events: none;
+}
+[class*="hover:bg-gray-50"] > .ripple { background: rgb(21 121 230 / 0.22); }
+@keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+/* text links */
+a.underline { text-underline-offset: 3px; }
+a.underline:hover { text-decoration-thickness: 2px; }
+
+/* fields react when you point at them */
+input:not([type="radio"]):not([type="checkbox"]):not([type="file"]):hover:not(:focus),
+select:hover:not(:focus),
+textarea:hover:not(:focus) { border-color: #7DBDFA; }
+
+/* clickable table rows */
+.click-row { cursor: pointer; }
+.click-row:hover { background: #EAF6FF; }
+.click-row td:first-child { box-shadow: inset 3px 0 0 transparent; transition: box-shadow 0.15s; }
+.click-row:hover td:first-child { box-shadow: inset 3px 0 0 #1579E6; }
+
+/* glow that follows the pointer on the sign-in panel */
+.glow { background:
+  radial-gradient(520px circle at var(--gx, 25%) var(--gy, 30%), rgb(21 121 230 / 0.42), transparent 62%),
+  radial-gradient(460px circle at 88% 92%, rgb(91 175 249 / 0.22), transparent 60%); }
+
+/* text links: a deeper blue so small text stays readable (5.6:1 on white) */
+a.text-blue-600, button.text-blue-600 { color: #0F5FBF; }
+a.text-blue-600:hover, button.text-blue-600:hover { color: #0D3E7C; }
+
+/* chevron on clickable table rows */
+.click-row .chev { display: inline-block; color: #7A8CA6; transition: transform 0.15s, color 0.15s; }
+.click-row:hover .chev { transform: translateX(3px); color: #1579E6; }

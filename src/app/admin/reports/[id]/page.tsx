@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import StatusBadge from "@/components/StatusBadge";
 import { StatusSelect } from "@/components/AdminControls";
 import { fmtDate, fmtDateTime } from "@/lib/format";
+import PhotoZoom from "@/components/PhotoZoom";
 
 export default async function AdminReportDetail({ params }: { params: Promise<{ id: string }> }) {
   const id = Number((await params).id);
@@ -29,8 +30,7 @@ export default async function AdminReportDetail({ params }: { params: Promise<{ 
         </div>
         <p className="text-xs font-semibold uppercase text-gray-500">{r.item_type} report #{r.report_id}</p>
         {r.photo_reference && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={`/api/reports/${id}/photo`} alt={r.item_name} className="max-h-72 rounded border" />
+          <PhotoZoom src={`/api/reports/${id}/photo`} alt={r.item_name} className="max-h-72" />
         )}
         <p className="whitespace-pre-wrap">{r.description}</p>
         <p className="text-sm text-gray-600">{r.category}{r.color ? ` · ${r.color}` : ""}{r.brand ? ` · ${r.brand}` : ""}</p>
@@ -41,7 +41,7 @@ export default async function AdminReportDetail({ params }: { params: Promise<{ 
 
       <section className="rounded-lg bg-white p-4 shadow">
         <h2 className="mb-2 font-semibold">Claims</h2>
-        {r.claims.length === 0 ? <p className="text-sm text-gray-600">No claims.</p> : r.claims.map((c: any) => (
+        {r.claims.length === 0 ? <p className="text-sm text-gray-600">No claims.</p> : r.claims.map((c) => (
           <Link key={c.claim_id} href={`/admin/claims/${c.claim_id}`} className="flex items-center justify-between border-b py-2 last:border-0 hover:bg-gray-50">
             <span>Claim #{c.claim_id} by {c.claimant.full_name}</span>
             <StatusBadge status={c.claim_status} />
@@ -52,7 +52,7 @@ export default async function AdminReportDetail({ params }: { params: Promise<{ 
       <section className="rounded-lg bg-white p-4 shadow">
         <h2 className="mb-2 font-semibold">History</h2>
         <ul className="divide-y text-sm">
-          {r.logs.map((l: any) => (
+          {r.logs.map((l) => (
             <li key={l.log_id} className="flex flex-wrap justify-between gap-2 py-2">
               <span>{l.user.full_name}: {l.action}</span>
               <span className="text-gray-500">{fmtDateTime(l.action_date)}</span>

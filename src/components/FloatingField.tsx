@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 type Props = {
   id: string;
@@ -21,6 +21,12 @@ export default function FloatingField({ id, label, type = "text", value, onChang
   const [caps, setCaps] = useState(false);
   const isPassword = type === "password";
 
+  // false on the server and while hydrating, true afterwards. Validation styling waits for it,
+  // so the first client render always matches the server HTML.
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
+  const isValid = mounted && !!valid;
+  const err = mounted ? error : null;
+
   return (
     <div>
       <div className="relative">
@@ -32,12 +38,12 @@ export default function FloatingField({ id, label, type = "text", value, onChang
           autoComplete={autoComplete}
           maxLength={maxLength}
           autoFocus={autoFocus}
-          aria-invalid={!!error}
-          aria-describedby={error ? `${id}-err` : undefined}
+          aria-invalid={!!err}
+          aria-describedby={err ? `${id}-err` : undefined}
           onChange={(e) => onChange(e.target.value)}
           onBlur={onBlur}
           onKeyUp={isPassword ? (e) => setCaps(e.getModifierState("CapsLock")) : undefined}
-          className={`peer w-full pb-2 pl-3 pt-6 text-base ${isPassword ? "pr-16" : "pr-10"} ${error ? "border-red-500!" : valid ? "border-green-600!" : ""}`}
+          className={`peer w-full pb-2 pl-3 pt-6 text-base ${isPassword ? "pr-16" : "pr-10"} ${err ? "border-red-500!" : isValid ? "border-green-600!" : ""}`}
         />
         <label
           htmlFor={id}
@@ -50,7 +56,7 @@ export default function FloatingField({ id, label, type = "text", value, onChang
           <button type="button" onClick={() => setShow(!show)} aria-label={show ? "Hide password" : "Show password"} className="absolute inset-y-0 right-1 rounded px-2 text-sm text-gray-600 hover:text-gray-900">
             {show ? "Hide" : "Show"}
           </button>
-        ) : valid ? (
+        ) : isValid ? (
           <svg aria-hidden className="anim-pop absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-green-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M4 10.5l4 4 8-9" />
           </svg>
@@ -58,7 +64,7 @@ export default function FloatingField({ id, label, type = "text", value, onChang
       </div>
 
       {isPassword && caps && <p className="mt-1 text-xs text-yellow-800">Caps Lock is on.</p>}
-      {error && <p id={`${id}-err`} className="anim-rise mt-1 text-sm text-red-600">{error}</p>}
+      {err && <p id={`${id}-err`} className="anim-rise mt-1 text-sm text-red-600">{err}</p>}
     </div>
   );
 }

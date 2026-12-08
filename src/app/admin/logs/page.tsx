@@ -2,7 +2,8 @@ import { prisma } from "@/lib/db";
 import { fmtDateTime } from "@/lib/format";
 
 export default async function AdminLogs() {
-  const since = new Date(Date.now() - 7 * 86400000);
+  const since = new Date();
+  since.setUTCDate(since.getUTCDate() - 7);
 
   const [lost, found, matches, approved, rejected, claimedItems, logs] = await Promise.all([
     prisma.itemReport.count({ where: { item_type: "lost", report_date: { gte: since } } }),
@@ -57,7 +58,7 @@ export default async function AdminLogs() {
             <th className="p-3">When</th><th className="p-3">User</th><th className="p-3">Action</th><th className="p-3">Item #</th>
           </tr></thead>
           <tbody>
-            {logs.map((l: any) => (
+            {logs.map((l) => (
               <tr key={l.log_id} className="border-b last:border-0">
                 <td className="p-3 whitespace-nowrap">{fmtDateTime(l.action_date)}</td>
                 <td className="p-3">{l.user.full_name}</td>

@@ -2,9 +2,13 @@
 import { useEffect, useRef, useState } from "react";
 
 function CountUp({ to, delay = 1900, duration = 900 }: { to: number; delay?: number; duration?: number }) {
-  const [n, setN] = useState(0);
+  const [n, setN] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? to
+      : 0
+  );
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setN(to);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     const t = setTimeout(() => {
       const start = performance.now();
@@ -26,7 +30,7 @@ function CountUp({ to, delay = 1900, duration = 900 }: { to: number; delay?: num
 function Brand({ className = "" }: { className?: string }) {
   return (
     <p className={`font-semibold tracking-tight ${className}`}>
-      DOrSU <span className="text-[#93c5fd]">Lost &amp; Found</span>
+      DOrSU <span className="text-[#5BAFF9]">Lost &amp; Found</span>
     </p>
   );
 }
@@ -62,7 +66,7 @@ export default function AuthShell({
   return (
     <main className="flex min-h-screen flex-col lg:grid lg:grid-cols-[1.05fr_1fr]">
       {/* compact brand bar on phones */}
-      <header className="bg-[#1e3a8a] px-5 py-3.5 text-white lg:hidden">
+      <header className="bg-[#0A1F44] px-5 py-3.5 text-white lg:hidden">
         <Brand />
       </header>
 
@@ -70,7 +74,7 @@ export default function AuthShell({
         ref={panel}
         onPointerMove={move}
         onPointerLeave={leave}
-        className="relative hidden flex-col justify-between overflow-hidden bg-[#1e3a8a] p-14 text-white lg:flex"
+        className="relative hidden flex-col justify-between overflow-hidden bg-[#0A1F44] p-14 text-white lg:flex"
       >
         <svg aria-hidden className="parallax pointer-events-none absolute -right-24 -top-10 h-[520px] w-[520px] text-white/[0.07]" viewBox="0 0 200 200" fill="none" stroke="currentColor" strokeWidth="3">
           <path d="M40 20h90l40 40v120H40z" />
@@ -86,24 +90,24 @@ export default function AuthShell({
 
         {/* A lost report and a found report meet, and the system scores the match */}
         <div className="tilt relative mx-auto w-full max-w-sm select-none" aria-hidden>
-          <div className="tag-card anim-from-left w-[88%] rounded-lg border-t-4 border-t-[#e0705f] bg-white p-3.5 pr-8 text-[#1b241c] shadow-xl" style={{ animationDelay: "0.4s" }}>
+          <div className="tag-card anim-from-left w-[88%] rounded-lg border-t-4 border-t-[#E5604F] bg-white p-3.5 pr-8 text-[#0A1F44] shadow-xl" style={{ animationDelay: "0.4s" }}>
             <p className="text-xs font-medium text-[#b3392f]">Lost</p>
             <p className="font-semibold">Black leather wallet</p>
             <p className="text-sm text-gray-600">Library, 2nd floor · Mar 3</p>
           </div>
 
-          <svg className="mx-auto my-1 h-9 w-6 text-[#93c5fd]" viewBox="0 0 24 36" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <svg className="mx-auto my-1 h-9 w-6 text-[#5BAFF9]" viewBox="0 0 24 36" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <path className="anim-draw" pathLength={100} d="M12 2v32" style={{ animationDelay: "1.5s" }} />
           </svg>
 
-          <div className="tag-card anim-from-right ml-auto w-[88%] rounded-lg border-t-4 border-t-[#6fbf93] bg-white p-3.5 pr-8 text-[#1b241c] shadow-xl" style={{ animationDelay: "0.9s" }}>
-            <p className="text-xs font-medium text-[#1d4ed8]">Found</p>
+          <div className="tag-card anim-from-right ml-auto w-[88%] rounded-lg border-t-4 border-t-[#5BAFF9] bg-white p-3.5 pr-8 text-[#0A1F44] shadow-xl" style={{ animationDelay: "0.9s" }}>
+            <p className="text-xs font-medium text-[#1579E6]">Found</p>
             <p className="font-semibold">Black wallet</p>
             <p className="text-sm text-gray-600">Library, 2nd floor · Mar 4</p>
           </div>
 
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-            <span className="anim-pop block whitespace-nowrap rounded-full bg-[#93c5fd] px-3.5 py-1.5 text-sm font-bold text-[#0f172a] shadow-lg" style={{ animationDelay: "1.9s" }}>
+            <span className="anim-pop block whitespace-nowrap rounded-full bg-[#5BAFF9] px-3.5 py-1.5 text-sm font-bold text-[#0A1F44] shadow-lg" style={{ animationDelay: "1.9s" }}>
               <CountUp to={92} />% match
             </span>
           </div>

@@ -38,3 +38,19 @@ export const statusColor: Record<string, string> = {
   active: "bg-green-100 text-green-800",
   suspended: "bg-red-100 text-red-800",
 };
+
+// Plain-language names shown to people (the database keeps the original values)
+const LABELS: Record<string, string> = {
+  Reported: "Open",
+  "Under Review": "Under review",
+  "Claim Pending": "Claim in review",
+  Claimed: "Returned to owner",
+  Archived: "Closed",
+  Pending: "Waiting for review",
+  Approved: "Approved",
+  Rejected: "Rejected",
+  "Pending Info": "More info needed",
+  active: "Active",
+  suspended: "Suspended",
+};
+export const statusLabel = (s: string) => LABELS[s] ?? s;

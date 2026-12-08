@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/session";
 import { prisma } from "@/lib/db";
+import ClickRow from "@/components/ClickRow";
 import StatusBadge from "@/components/StatusBadge";
 import { fmtDate } from "@/lib/format";
 
@@ -24,16 +25,16 @@ export default async function MyClaimsPage() {
         <div className="overflow-x-auto rounded-lg bg-white shadow">
           <table className="w-full text-left text-sm">
             <thead className="border-b bg-gray-50"><tr>
-              <th className="p-3">Claim</th><th className="p-3">Item</th><th className="p-3">Decision date</th><th className="p-3">Status</th>
+              <th className="p-3">Claim</th><th className="p-3">Item</th><th className="p-3">Decision date</th><th className="p-3">Status</th><th className="w-8" />
             </tr></thead>
             <tbody>
-              {claims.map((c: any) => (
-                <tr key={c.claim_id} className="border-b last:border-0 hover:bg-gray-50">
+              {claims.map((c) => (
+                <ClickRow key={c.claim_id} href={`/my-claims/${c.claim_id}`}>
                   <td className="p-3"><Link href={`/my-claims/${c.claim_id}`} className="text-blue-600 underline">#{c.claim_id}</Link></td>
                   <td className="p-3">{c.report.item_name} <span className="text-gray-500">({c.report.location})</span></td>
                   <td className="p-3">{c.decision_date ? fmtDate(c.decision_date) : "—"}</td>
                   <td className="p-3"><StatusBadge status={c.claim_status} /></td>
-                </tr>
+                </ClickRow>
               ))}
             </tbody>
           </table>

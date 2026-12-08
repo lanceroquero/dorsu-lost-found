@@ -19,7 +19,7 @@ export async function GET(req: Request) {
 
   const rows = [
     ["log_id", "date", "user", "email", "report_id", "action"].join(","),
-    ...logs.map((l: any) =>
+    ...logs.map((l) =>
       [l.log_id, l.action_date.toISOString(), esc(l.user.full_name), esc(l.user.email), l.report_id ?? "", esc(l.action)].join(",")
     ),
   ];

@@ -25,6 +25,20 @@ export async function PATCH(req: Request, { params }: Ctx) {
   if (decision === "Approved") {
     // Approving a claim sets the item to Claimed; other open claims are rejected
     await prisma.itemReport.update({ where: { report_id: claim.report_id }, data: { status: "Claimed" } });
+    // The claimant's own lost report for this item is resolved too, so it stops showing as lost
+    const matched = await prisma.match.findMany({
+      where: {
+        found_report_id: claim.report_id,
+        lost: { user_id: claim.claimant_user_id, status: { in: ["Reported", "Under Review", "Claim Pending"] } },
+      },
+      select: { lost_report_id: true },
+    });
+    if (matched.length) {
+      await prisma.itemReport.updateMany({
+        where: { report_id: { in: matched.map((m: { lost_report_id: number }) => m.lost_report_id) } },
+        data: { status: "Claimed" },
+      });
+    }
     await prisma.claim.updateMany({
       where: {
         report_id: claim.report_id,

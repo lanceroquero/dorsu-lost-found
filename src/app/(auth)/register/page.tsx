@@ -150,7 +150,7 @@ export default function RegisterPage() {
               return (
                 <label
                   key={r.value}
-                  className={`flex cursor-pointer items-center gap-4 rounded-xl border-2 p-4 transition-all has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[#93c5fd] ${on ? "-translate-y-0.5 border-blue-600 bg-blue-50 shadow-md" : "border-gray-200 bg-white hover:border-gray-300"}`}
+                  className={`flex cursor-pointer items-center gap-4 rounded-xl border-2 p-4 transition-all has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[#5BAFF9] ${on ? "-translate-y-0.5 border-blue-600 bg-blue-50 shadow-md" : "border-gray-200 bg-white hover:border-gray-300"}`}
                 >
                   <input type="radio" name="role" value={r.value} checked={on} onChange={() => setRole(r.value)} className="sr-only" />
                   <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-lg transition-colors ${on ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-600"}`}>{r.svg}</span>
@@ -208,7 +208,7 @@ export default function RegisterPage() {
 
           <div className="space-y-1">
             <label className="flex cursor-pointer items-start gap-2 text-sm">
-              <input type="checkbox" checked={f.agree} onChange={(e) => set("agree", e.target.checked)} onBlur={() => touch("agree")} className="mt-1 h-4 w-4 accent-[#1d4ed8]" />
+              <input type="checkbox" checked={f.agree} onChange={(e) => set("agree", e.target.checked)} onBlur={() => touch("agree")} className="mt-1 h-4 w-4 accent-[#1579E6]" />
               <span>I will only report and claim genuine items, and I understand an administrator verifies ownership before anything is released.</span>
             </label>
             {show("agree") && <p className="anim-rise text-sm text-red-600">{show("agree")}</p>}

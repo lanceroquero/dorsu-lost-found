@@ -124,8 +124,11 @@ export default function ReportForm({ initial }: { initial?: Initial }) {
         </div>
 
         <div>
-          <label htmlFor="location" className={label}>{isLost ? "Where did you lose it?" : "Where did you find it / where is it kept?"}</label>
+          <label htmlFor="location" className={label}>{isLost ? "Where did you lose it?" : "Where did you find it?"}</label>
           <input id="location" className={input} placeholder="e.g. Library, 2nd floor" maxLength={LIMITS.location} value={form.location} onChange={(e) => set("location", e.target.value)} />
+          <p className="mt-1 text-xs text-gray-500">
+            {isLost ? "The more exact the place, the better the match." : "If you handed it to security or an office, say so in the description."}
+          </p>
         </div>
 
         <div>

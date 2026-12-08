@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import AuthShell from "@/components/AuthShell";
@@ -10,22 +10,24 @@ const KEY = "dorsu_remembered_email";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(() => {
+    if (typeof window === "undefined") return "";
+    try {
+      return localStorage.getItem(KEY) ?? "";
+    } catch {
+      return "";
+    }
+  });
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState("");
   const [emailTouched, setEmailTouched] = useState(false);
   const [state, setState] = useState<"idle" | "loading" | "success">("idle");
   const [shaking, setShaking] = useState(false);
-  const [expired, setExpired] = useState(false);
-
-  useEffect(() => {
-    setExpired(new URLSearchParams(window.location.search).get("expired") === "1");
-    try {
-      const saved = localStorage.getItem(KEY);
-      if (saved) setEmail(saved);
-    } catch {}
-  }, []);
+  const [expired] = useState(() =>
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("expired") === "1"
+  );
 
   const emailOk = validEmail(email.trim().toLowerCase());
 
@@ -98,7 +100,7 @@ export default function LoginPage() {
         <FloatingField id="password" label="Password" type="password" autoComplete="current-password" value={password} onChange={setPassword} />
 
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="h-4 w-4 accent-[#1d4ed8]" />
+          <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="h-4 w-4 accent-[#1579E6]" />
           Remember my email on this device
         </label>
 

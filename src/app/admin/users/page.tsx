@@ -19,7 +19,7 @@ export default async function AdminUsers() {
             <th className="p-3">Name</th><th className="p-3">Email</th><th className="p-3">Role</th><th className="p-3">Reports</th><th className="p-3">Claims</th><th className="p-3">Status</th><th className="p-3">Action</th>
           </tr></thead>
           <tbody>
-            {users.map((u: any) => (
+            {users.map((u) => (
               <tr key={u.user_id} className="border-b last:border-0">
                 <td className="p-3">{u.full_name}</td>
                 <td className="p-3">{u.email}</td>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AnimatedNumber from "@/components/AnimatedNumber";
 import { prisma } from "@/lib/db";
 import { fmtDateTime } from "@/lib/format";
 
@@ -29,9 +30,9 @@ export default async function AdminDashboard() {
       <h1 className="text-2xl">Admin dashboard</h1>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((c) => (
-          <Link key={c.label} href={c.href} className="rounded-lg border bg-white p-4 hover:shadow">
-            <p className="text-3xl font-bold">{c.value}</p>
-            <p className="text-sm text-gray-600">{c.label}</p>
+          <Link key={c.label} href={c.href} className="group rounded-lg border bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-md">
+            <p className="text-3xl font-bold"><AnimatedNumber value={c.value} /></p>
+            <p className="flex items-center justify-between text-sm text-gray-600">{c.label} <span aria-hidden className="text-gray-400 transition-all duration-200 group-hover:translate-x-1 group-hover:text-blue-600">›</span></p>
           </Link>
         ))}
       </div>
@@ -42,7 +43,7 @@ export default async function AdminDashboard() {
           <Link href="/admin/logs" className="text-sm text-blue-600 underline">All logs &amp; weekly summary</Link>
         </div>
         <ul className="divide-y text-sm">
-          {logs.map((l: any) => (
+          {logs.map((l) => (
             <li key={l.log_id} className="flex flex-wrap justify-between gap-2 py-2">
               <span>{l.user.full_name}: {l.action}{l.report_id ? ` (item #${l.report_id})` : ""}</span>
               <span className="text-gray-500">{fmtDateTime(l.action_date)}</span>
